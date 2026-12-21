@@ -1,0 +1,8 @@
+storage
+.venv
+__pycache__
+tests
+js/node_modules
+.git
+notes/
+.github/

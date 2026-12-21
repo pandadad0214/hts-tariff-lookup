@@ -1,0 +1,20 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "HTS Code & US Tariff Lookup files",
+  "description": "Excel and CSV exports and a run summary.",
+  "collections": {
+    "xlsx": {
+      "title": "HTS results (Excel)",
+      "key": "HTS_XLSX"
+    },
+    "csv": {
+      "title": "HTS results (CSV)",
+      "key": "HTS_CSV"
+    },
+    "summary": {
+      "title": "Run summary",
+      "key": "SUMMARY",
+      "description": "Agent-friendly keys: `takeaway`, queriesRun, queriesWithNoResults, htsRevision, `nextStep` and `nextSteps`."
+    }
+  }
+}

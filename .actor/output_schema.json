@@ -1,0 +1,27 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "HTS Code & US Tariff Lookup output",
+  "properties": {
+    "table": {
+      "type": "string",
+      "title": "HTS results",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "xlsx": {
+      "type": "string",
+      "title": "HTS results (Excel)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/HTS_XLSX"
+    },
+    "csv": {
+      "type": "string",
+      "title": "HTS results (CSV)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/HTS_CSV"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY",
+      "description": "Agent-friendly keys: `takeaway`, queriesRun, queriesWithNoResults, htsRevision, `nextStep` and `nextSteps`."
+    }
+  }
+}

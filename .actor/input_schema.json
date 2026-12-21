@@ -1,0 +1,81 @@
+{
+  "title": "HTS Code & US Tariff Lookup input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "HTS code or product keywords",
+      "type": "string",
+      "description": "One HTS code (for example 8471.30 or 6109.10.00) or product keywords (for example \"lithium ion battery\" or \"cotton t-shirt\"). Codes are detected automatically. Leave everything empty to run a small demo.",
+      "editor": "textfield",
+      "prefill": "8471.30"
+    },
+    "queries": {
+      "title": "Batch list of queries",
+      "type": "array",
+      "description": "More HTS codes or product keywords, one per line. Combined with the single query above; duplicates are removed. Up to 100 queries per run.",
+      "editor": "stringList",
+      "prefill": [
+        "lithium ion battery",
+        "cotton t-shirt"
+      ]
+    },
+    "maxResultsPerQuery": {
+      "title": "Maximum results per query",
+      "type": "integer",
+      "description": "How many HTS lines to return for each query. A code lookup returns the matching line plus its statistical breakouts in schedule order; a keyword search returns the best matches first. Default 10.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 10
+    },
+    "maxResults": {
+      "title": "Maximum results in total",
+      "type": "integer",
+      "description": "Stop after this many HTS lines across all queries. Each returned line is one charged result. Default 200.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 200
+    },
+    "searchMode": {
+      "title": "Search mode",
+      "type": "string",
+      "description": "auto = digits-only queries are treated as HTS codes, everything else as keywords. code = treat every query as an HTS code. keyword = treat every query as product keywords.",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "code",
+        "keyword"
+      ],
+      "enumTitles": [
+        "Auto-detect (default)",
+        "Always HTS code",
+        "Always keywords"
+      ],
+      "default": "auto"
+    },
+    "includeChapter99": {
+      "title": "Include Chapter 99 lines in keyword results",
+      "type": "boolean",
+      "description": "Off by default. Chapter 99 holds temporary and additional-duty provisions that mention many products; turn on to include them in keyword matches. Code lookups always return the code you ask for.",
+      "default": false,
+      "sectionCaption": "Options"
+    },
+    "includeRulings": {
+      "title": "Try to add CBP CROSS rulings",
+      "type": "boolean",
+      "description": "Adds a crossRulings list from the CBP CROSS rulings database when its search API is available. CROSS currently requires a browser security check, so automated runs usually get an empty list plus a crossSearchUrl link to the official CROSS search for that code. No extra charge.",
+      "default": false
+    },
+    "maxRulingsPerResult": {
+      "title": "Maximum rulings per result",
+      "type": "integer",
+      "description": "Only used when \"Try to add CBP CROSS rulings\" is on. Default 5.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 5
+    }
+  }
+}
