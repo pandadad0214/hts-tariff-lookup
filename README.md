@@ -7,6 +7,8 @@ Look up US Harmonized Tariff Schedule (HTS) codes and import duty rates from the
 
 **Download:** [latest release (v1.0.0 package)](https://github.com/pandadad0214/hts-tariff-lookup/releases/latest) · **Run online:** [HTS Code & US Tariff Lookup on Apify](https://apify.com/pandadad0214/hts-tariff-lookup)
 
+**Try it free in your browser (no signup):** [US HTS Tariff & Duty Rate Lookup](https://pandafederation.com/tools/hts-tariff-lookup/)
+
 ## How to use this
 
 **One command (local, no account or API key):**
