@@ -5,3 +5,4 @@ dist/
 *.pyc
 .ruff_cache/
 .pytest_cache/
+actor_id.txt
