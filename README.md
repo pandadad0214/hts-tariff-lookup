@@ -2,6 +2,8 @@
 
 Look up US Harmonized Tariff Schedule (HTS) codes and import duty rates from the official USITC schedule by HTS code, product keywords, or a batch list, and get clean records with the Column 1 General, Special (FTA) and Column 2 rates, units, footnotes and hierarchy.
 
+> **What it is not:** not a licensed customs broker or binding CBP ruling — this looks up official USITC Harmonized Tariff Schedule rates. **Try it free in your browser:** [pandafederation.com/tools/hts-tariff-lookup/](https://pandafederation.com/tools/hts-tariff-lookup/). **Pricing:** free browser snapshot & MIT CLI; full-schedule [Apify Actor](https://apify.com/pandadad0214/hts-tariff-lookup) is $0.0015/result (+ $0.00005 start).
+
 [![Latest release](https://img.shields.io/github/v/release/pandadad0214/hts-tariff-lookup)](https://github.com/pandadad0214/hts-tariff-lookup/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
