@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 import json
 
 import httpx
@@ -25,22 +27,48 @@ class SourceError(RuntimeError):
     pass
 
 
+def _parse_retry_after(raw: str | None, cap: float = 30.0) -> float | None:
+    if not raw:
+        return None
+    s = raw.strip()
+    if not s:
+        return None
+    try:
+        secs = float(s)
+    except ValueError:
+        try:
+            dt = parsedate_to_datetime(s)
+        except (TypeError, ValueError, IndexError):
+            return None
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=UTC)
+        secs = (dt - datetime.now(UTC)).total_seconds()
+    if secs < 0:
+        return None
+    return min(secs, cap)
+
+
 async def _get(http: httpx.AsyncClient, url: str, headers: dict, tries: int = 4, log=None) -> httpx.Response:
     last = ''
     for i in range(tries):
+        retry_after = None
         try:
             r = await http.get(url, headers=headers)
             if r.status_code == 200:
                 return r
             last = f'HTTP {r.status_code}'
+            if r.status_code in (429, 503):
+                retry_after = _parse_retry_after(r.headers.get('Retry-After'))
+                if retry_after is not None:
+                    last = f'{last} (Retry-After {round(retry_after)}s)'
             if r.status_code in (400, 401, 404):
                 break
         except httpx.HTTPError as e:
             last = f'{type(e).__name__}: {e}'[:160]
         if i < tries - 1:
-            wait = 2 + 3 * i
+            wait = retry_after if retry_after is not None else (2 + 3 * i)
             if log:
-                log(f'{url.split("?")[0]} failed ({last}); retrying in {wait}s')
+                log(f'{url.split("?")[0]} failed ({last}); retrying in {wait:.1f}s')
             await asyncio.sleep(wait)
     raise SourceError(last or 'no response')
 

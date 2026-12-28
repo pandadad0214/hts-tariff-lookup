@@ -153,3 +153,8 @@ Lint: `ruff check .` and `ruff format --check .`.
 ## License
 
 MIT
+
+## Rate limits and upstream error handling
+
+- **Retries with `Retry-After`:** USITC schedule fetches retry up to 4 times on transient failures and HTTP `429`/`503`, honoring numeric and HTTP-date `Retry-After` headers (capped at 30s) before falling back to linear backoff.
+- **Fail-fast on client errors:** HTTP `400`, `401`, and `404` responses fail immediately without burning retries and surface the upstream status in the run error message.
