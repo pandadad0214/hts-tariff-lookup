@@ -129,6 +129,33 @@ Example record:
 - **CBP CROSS rulings**: the CROSS search API currently requires a browser reCAPTCHA check, so automated requests are refused. With `includeRulings: true` the Actor tries once, and if refused returns an empty `crossRulings` list, `crossRulingsStatus: "blocked"` and a `crossSearchUrl` link for each code, without failing the run.
 - **Disclaimer**: official reference data from the USITC Harmonized Tariff Schedule of the United States. Not legal, customs or classification advice. Additional duties (for example Chapter 99 measures), quotas, AD/CVD orders and fees are not calculated. Confirm with a licensed customs broker or CBP before relying on a classification.
 
+## Task examples
+
+Set a maximum charge for each run before starting a larger job.
+
+### Look up a tariff code
+
+```json
+{
+  "query": "8471.30",
+  "maxResultsPerQuery": 3,
+  "maxResults": 3
+}
+```
+
+### Compare products by keyword
+
+```json
+{
+  "queries": [
+    "cotton t-shirt",
+    "lithium ion battery"
+  ],
+  "maxResultsPerQuery": 3,
+  "maxResults": 6
+}
+```
+
 ## For developers
 
 ```bash
