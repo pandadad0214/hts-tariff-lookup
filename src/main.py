@@ -67,8 +67,14 @@ async def main() -> None:
             await Actor.fail(status_message=f'Invalid input: {e}')
             return
         if demo:
-            Actor.log.warning('No query given: running a demo (' + ', '.join(DEMO_QUERIES) + '; up to 5 results in total).')
-            Actor.log.warning('Free demo: up to 5 sample rows, no per-result charge (the small Apify Actor-start fee can still apply). To run for real, enter your own input and start again.')
+            Actor.log.warning(
+                'No query given: running a demo (' + ', '.join(DEMO_QUERIES) + '; up to 5 results in total).'
+            )
+            Actor.log.warning(
+                'Free demo: up to 5 sample rows, no per-result charge '
+                '(the small Apify Actor-start fee can still apply). '
+                'To run for real, enter your own input and start again.'
+            )
         cap = opts['maxResults']
         allowed = await allowed_count(EVENT)
         if allowed is not None and not demo:
