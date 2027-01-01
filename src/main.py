@@ -67,10 +67,11 @@ async def main() -> None:
             await Actor.fail(status_message=f'Invalid input: {e}')
             return
         if demo:
-            Actor.log.warning('No query given: running a demo (' + ', '.join(DEMO_QUERIES) + '; up to 5 results each).')
+            Actor.log.warning('No query given: running a demo (' + ', '.join(DEMO_QUERIES) + '; up to 5 results in total).')
+            Actor.log.warning('Free demo: up to 5 sample rows, no per-result charge (the small Apify Actor-start fee can still apply). To run for real, enter your own input and start again.')
         cap = opts['maxResults']
         allowed = await allowed_count(EVENT)
-        if allowed is not None:
+        if allowed is not None and not demo:
             if allowed <= 0:
                 await Actor.set_status_message('Maximum charge per run is too low for one HTS result.')
                 return
@@ -101,8 +102,15 @@ async def main() -> None:
             await Actor.set_value('SUMMARY', finish({**log, 'returned': 0, 'charged': 0}, msg, NEXT))
             await Actor.set_status_message(msg)
             return
-        pushed = await push_charged(rows, EVENT)
-        rows = rows[:pushed]
+        if demo:
+            rows = rows[:5]  # blank-input demo is capped at 5 rows
+            for r in rows:
+                r['demo'] = True
+            await Actor.push_data(rows)  # free demo: no per-result charge
+            pushed = len(rows)
+        else:
+            pushed = await push_charged(rows, EVENT)
+            rows = rows[:pushed]
         xrows = _xlsx_rows(rows)
         sheets = [
             {
